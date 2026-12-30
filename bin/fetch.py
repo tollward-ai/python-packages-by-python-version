@@ -6,7 +6,7 @@ def one(n):
     f=f'{R}/out/meta/{n}.json'
     if os.path.exists(f): return
     for i in range(3):
-        r=subprocess.run(['curl','-sfL','--compressed','--ssl-no-revoke','-m','90','-A','python-version-tables (hello@tollward.com)',f'https://pypi.org/pypi/{n}/json'],capture_output=True)
+        r=subprocess.run(['curl','-sfL','--compressed','--ssl-no-revoke','-m','90','-A','python-version-tables/1.0',f'https://pypi.org/pypi/{n}/json'],capture_output=True)
         if r.returncode==0: break
         time.sleep(2)
     else: bad.append(n); return
